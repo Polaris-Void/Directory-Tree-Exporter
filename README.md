@@ -19,14 +19,14 @@ It runs out-of-the-box without requiring external tools, third-party dependencie
 - **📐 Dynamic Column Formatting:** Automatically calculates path lengths to keep table columns aligned and readable regardless of nested folder depth.
 - **📈 Statistical Summary:** Provides an audit summary displaying total folders scanned, total files processed, aggregate size (both human-readable and raw bytes), and execution time using high-precision timers.
 - **🌐 Full UTF-8 Encoding:** Accurately exports international filenames, Persian/Arabic characters, special symbols, and emojis without encoding corruption.
-- **🛡️ Self-Excluding Log:** Automatically ignores its own log file (`File List Log.txt`) during scanning to prevent skewed audit numbers.
+- **🛡️ Self-Excluding Log:** Automatically ignores its own log file (`Directory-Tree-List-Log.txt`) during scanning to prevent skewed audit numbers.
 - **⚡ Zero Dependencies:** 100% native Windows script using Command Prompt and PowerShell.
 
 ---
 
 ## 📄 Output Preview
 
-The generated `File List Log.txt` creates an organized tabular report similar to this:
+The generated `Directory-Tree-List-Log.txt` creates an organized tabular report similar to this:
 
 ```text
 ===================================================================================================
@@ -62,7 +62,7 @@ The generated `File List Log.txt` creates an organized tabular report similar to
 1. Place the script file (saved with a `.bat` extension, e.g., `Directory-Tree-Exporter.bat`) inside the directory you want to audit.
 2. **Double-click** the script to execute it.
 3. The terminal will display real-time scan progress and terminal statistics.
-4. A report file named **`File List Log.txt`** will be generated in the same directory.
+4. A report file named **`Directory-Tree-List-Log.txt`** will be generated in the same directory.
 5. The console window will automatically close after 5 seconds (or upon pressing any key).
 
 ---
