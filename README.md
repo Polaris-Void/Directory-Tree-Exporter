@@ -2,73 +2,70 @@
 
 English | [فارسی](README.FA.md)
 
+# Directory-Tree-Exporter
+
+**A full tree, sizes and dates of any folder — in one UTF-8 text report.**
+
+Drop the batch file into a folder and run it: it recursively scans everything around it and writes `Directory-Tree-List-Log.txt` — an aligned tree with each file's size, modified date and creation date, plus folder/file counts and total size. Read-only: nothing in the folder is changed except the report itself.
+
+[![offline 100%](https://img.shields.io/badge/offline-100%25-0b7d72)](#safety)
+[![zero dependencies](https://img.shields.io/badge/dependencies-0-2ea44f)](#requirements)
+[![no telemetry](https://img.shields.io/badge/telemetry-none-0b7d72)](#safety)
+[![Persian and English](https://img.shields.io/badge/i18n-fa%20%C2%B7%20en-d4a72c)](#features)
+[![Apache 2.0 license](https://img.shields.io/badge/license-Apache--2.0-blue)](#license)
+
 </div>
 
-# Directory Tree & File Metadata Auditor
-
-A fast, lightweight, and native Windows Batch & PowerShell hybrid utility designed to recursively scan directory structures, generate clean visual directory trees, and extract detailed file metadata into a formatted UTF-8 report.
-
-It runs out-of-the-box without requiring external tools, third-party dependencies, or administrative privileges.
-
 ---
 
-## ✨ Features
+## Features
 
-- **🌳 Visual Directory Hierarchy:** Maps folder contents using standard Unicode box-drawing characters (`├──`, `└──`, `│`) for clear structural visualization.
-- **📊 Detailed Metadata Extraction:** Captures file sizes (formatted dynamically to B, KB, MB, or GB), exact modification dates, and creation dates.
-- **📐 Dynamic Column Formatting:** Automatically calculates path lengths to keep table columns aligned and readable regardless of nested folder depth.
-- **📈 Statistical Summary:** Provides an audit summary displaying total folders scanned, total files processed, aggregate size (both human-readable and raw bytes), and execution time using high-precision timers.
-- **🌐 Full UTF-8 Encoding:** Accurately exports international filenames, Persian/Arabic characters, special symbols, and emojis without encoding corruption.
-- **🛡️ Self-Excluding Log:** Automatically ignores its own log file (`Directory-Tree-List-Log.txt`) during scanning to prevent skewed audit numbers.
-- **⚡ Zero Dependencies:** 100% native Windows script using Command Prompt and PowerShell.
+- **Recursive tree** with proper branch glyphs (├── └── │), folders first, alphabetical
+- **Per-file metadata** — human-readable size (B/KB/MB/GB), date modified, date created
+- **Hidden and system items included** (`-Force`)
+- **Summary block** — total folders, total files, total size in bytes, execution time
+- **UTF-8 with BOM** report, so Persian and other non-ASCII names display correctly
+- The report file excludes itself from the scan; re-running overwrites the previous report
 
----
+## Requirements
 
-## 📄 Output Preview
+Windows 10/11 (PowerShell built in; the script launches it with `-ExecutionPolicy Bypass` for that run only). No administrator rights needed unless the folder contains protected locations.
 
-The generated `Directory-Tree-List-Log.txt` creates an organized tabular report similar to this:
+## Usage
 
-```text
-===================================================================================================
-                                DIRECTORY TREE & FILE AUDIT REPORT                                 
-===================================================================================================
-  Target Path  :  C:\MyProject
-  Generated On :  2026-09-15 16:00:00
-===================================================================================================
+1. Copy `Directory-Tree-Exporter.bat` into the folder you want to audit.
+2. Double-click it. It scans its own folder and every subfolder.
+3. Open `Directory-Tree-List-Log.txt` next to the script — that is the report.
+4. Move the `.bat` elsewhere and run again for another folder.
 
-  PATH / TREE STRUCTURE                   SIZE         DATE MODIFIED          DATE CREATED    
-  ---------------------------------   ----------   -------------------   -------------------
-  .                                       <DIR>    2026-09-15 15:30:10   2026-09-15 15:30:10
-  ├── src/                                <DIR>    2026-09-15 15:45:22   2026-09-15 15:30:15
-  │   ├── index.js                     12.45 KB    2026-09-15 15:44:00   2026-09-15 15:31:00
-  │   └── utils.js                      4.10 KB    2026-09-15 15:40:12   2026-09-15 15:31:20
-  └── README.md                         1.85 KB    2026-09-15 15:50:00   2026-09-15 15:30:10
-  ---------------------------------   ----------   -------------------   -------------------
+## What it changes
 
-===================================================================================================
-                                       STATISTICAL SUMMARY                                         
-===================================================================================================
-  Total Folders   :  1
-  Total Files     :  3
-  Total File Size :  18.40 KB (18,842 Bytes)
-  Execution Time  :  0.24 Seconds
-===================================================================================================
-```
+<table width="100%">
+<thead><tr><th align="left">Action</th><th align="left">Effect</th><th align="left">Undo</th></tr></thead>
+<tbody>
+<tr><td align="left">Scan</td><td align="left">Read-only listing of the script's folder tree</td><td align="left">—</td></tr>
+<tr><td align="left">Report</td><td align="left">Creates/overwrites `Directory-Tree-List-Log.txt` beside the script</td><td align="left">Delete the log file</td></tr>
+</tbody></table>
 
----
 
-## 🚀 How to Use
+## Safety
 
-1. Place the script file (saved with a `.bat` extension, e.g., `Directory-Tree-Exporter.bat`) inside the directory you want to audit.
-2. **Double-click** the script to execute it.
-3. The terminal will display real-time scan progress and terminal statistics.
-4. A report file named **`Directory-Tree-List-Log.txt`** will be generated in the same directory.
-5. The console window will automatically close after 5 seconds (or upon pressing any key).
+- The scan is **read-only**; the only file written is the report, and a previous report of the same name is overwritten without asking.
+- Very large trees (a whole drive) produce very large reports and take a while; there is no depth limit.
+- Folders you cannot read are silently skipped (`-ErrorAction SilentlyContinue`), so counts can understate protected areas.
+- ⚠️ The report lists every file name — treat it as sensitive before sharing it.
 
----
+## FAQ
 
-## 💻 System Requirements
+**Can I scan a different folder without moving the script?**
+The target is always the script's own folder (`%~dp0`). Copy the `.bat` where you need it — it is a single portable file.
 
-- **OS:** Windows 7, Windows 8.1, Windows 10, or Windows 11.
-- **PowerShell:** Version 3.0 or later (installed by default on modern Windows).
-- **Permissions:** Standard user privileges (Administrator access is **not** required unless scanning protected system folders).
+**Why is the report missing some folders?**
+They were not readable with your permissions. Run as administrator only if you truly need protected locations included.
+
+**Does it follow junctions/symlinks?**
+It recurses into subfolders as listed by PowerShell; be careful with junction loops in exotic trees.
+
+## License
+
+Released under the [Apache License 2.0](LICENSE). See [SECURITY.md](SECURITY.md) for the security policy and disclaimer.
