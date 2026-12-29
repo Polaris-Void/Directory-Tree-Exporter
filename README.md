@@ -25,7 +25,7 @@ Drop the batch file into a folder and run it: it recursively scans everything ar
 - **Recursive tree** with proper branch glyphs (├── └── │), folders first, alphabetical
 - **Per-file metadata** — human-readable size (B/KB/MB/GB), date modified, date created
 - **Hidden and system items included** (`-Force`)
-- **Summary block** — total folders, total files, total size in bytes, execution time (scan plus writing the report)
+- **Summary block** — total folders, total files, total size in bytes, scan time (the console shows the total time including writing the report)
 - **UTF-8 with BOM** report, so Persian and other non-ASCII names display correctly
 - The report file excludes itself from the scan; re-running overwrites the previous report
 
@@ -54,9 +54,11 @@ Windows 10/11 (PowerShell built in). No administrator rights needed unless the f
 
 - The scan is **read-only**; the only file written is the report, and a previous report of the same name is overwritten without asking.
 - Very large trees (a whole drive) produce very large reports and take a while; there is no depth limit.
-- Folders you cannot read are counted as **Unreadable Dirs** in the summary and console, and the final banner says **COMPLETED WITH WARNINGS** instead of claiming full success, so an incomplete report is never presented as complete.
+- Folders you cannot read are counted as **Unreadable Dirs** in the summary and console, and the final banner says **COMPLETED WITH WARNINGS** instead of claiming full success, so an incomplete report is never presented as complete. One unreadable item does not drop the rest of its folder. Exit codes: `0` complete, `2` report written but incomplete (including when the target folder itself cannot be read), `1` scan failed.
+- If the report path itself is a symlink/junction/hardlink, the scan refuses to overwrite its target and stops with an error — remove the link first.
 - If the PowerShell scan itself fails, the batch file reports the failure with its exit code instead of claiming success, and warns that the report may be missing or incomplete.
 - ⚠️ The report lists every file name — treat it as sensitive before sharing it.
+- Interrupting with Ctrl+C mid-scan can leave the console code page at 65001; run `chcp` with your usual code page to restore it.
 
 ## FAQ
 
