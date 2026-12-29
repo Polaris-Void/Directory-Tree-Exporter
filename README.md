@@ -14,6 +14,8 @@ Drop the batch file into a folder and run it: it recursively scans everything ar
 [![Persian and English](https://img.shields.io/badge/i18n-fa%20%C2%B7%20en-d4a72c)](#features)
 [![Apache 2.0 license](https://img.shields.io/badge/license-Apache--2.0-blue)](#license)
 
+**Direct download (V6):** [Directory-Tree-Exporter.bat](https://github.com/Polaris-Void/Directory-Tree-Exporter/releases/download/V6/Directory-Tree-Exporter.bat)
+
 </div>
 
 ---
@@ -29,7 +31,7 @@ Drop the batch file into a folder and run it: it recursively scans everything ar
 
 ## Requirements
 
-Windows 10/11 (PowerShell built in; the script launches it with `-ExecutionPolicy Bypass` for that run only). No administrator rights needed unless the folder contains protected locations.
+Windows 10/11 (PowerShell built in). No administrator rights needed unless the folder contains protected locations.
 
 ## Usage
 
@@ -52,7 +54,7 @@ Windows 10/11 (PowerShell built in; the script launches it with `-ExecutionPolic
 
 - The scan is **read-only**; the only file written is the report, and a previous report of the same name is overwritten without asking.
 - Very large trees (a whole drive) produce very large reports and take a while; there is no depth limit.
-- Folders you cannot read are silently skipped (`-ErrorAction SilentlyContinue`), so counts can understate protected areas.
+- Folders you cannot read are counted as **Unreadable Dirs** in the summary and console, and the final banner says **COMPLETED WITH WARNINGS** instead of claiming full success, so an incomplete report is never presented as complete.
 - If the PowerShell scan itself fails, the batch file reports the failure with its exit code instead of claiming success, and warns that the report may be missing or incomplete.
 - ⚠️ The report lists every file name — treat it as sensitive before sharing it.
 
@@ -65,9 +67,11 @@ The target is always the script's own folder (`%~dp0`). Copy the `.bat` where yo
 They were not readable with your permissions. Run as administrator only if you truly need protected locations included.
 
 **Does it follow junctions/symlinks?**
-No. A junction or directory symlink is listed once, marked `<LINK>`, and
-never entered, so a junction loop cannot make the scan run forever or
-count the same tree twice. The contents behind the link are not scanned.
+No. A junction or symlink (folder or file) is listed once, marked
+`<LINK>`, counted separately under **Links Listed** (not as a folder or
+file), and never entered or hashed, so a junction loop cannot make the
+scan run forever or count the same tree twice. The contents behind the
+link are not scanned.
 
 ## License
 
