@@ -23,7 +23,7 @@ Drop the batch file into a folder and run it: it recursively scans everything ar
 - **Recursive tree** with proper branch glyphs (├── └── │), folders first, alphabetical
 - **Per-file metadata** — human-readable size (B/KB/MB/GB), date modified, date created
 - **Hidden and system items included** (`-Force`)
-- **Summary block** — total folders, total files, total size in bytes, execution time
+- **Summary block** — total folders, total files, total size in bytes, execution time (scan plus writing the report)
 - **UTF-8 with BOM** report, so Persian and other non-ASCII names display correctly
 - The report file excludes itself from the scan; re-running overwrites the previous report
 
@@ -53,6 +53,7 @@ Windows 10/11 (PowerShell built in; the script launches it with `-ExecutionPolic
 - The scan is **read-only**; the only file written is the report, and a previous report of the same name is overwritten without asking.
 - Very large trees (a whole drive) produce very large reports and take a while; there is no depth limit.
 - Folders you cannot read are silently skipped (`-ErrorAction SilentlyContinue`), so counts can understate protected areas.
+- If the PowerShell scan itself fails, the batch file reports the failure with its exit code instead of claiming success, and warns that the report may be missing or incomplete.
 - ⚠️ The report lists every file name — treat it as sensitive before sharing it.
 
 ## FAQ
@@ -64,7 +65,9 @@ The target is always the script's own folder (`%~dp0`). Copy the `.bat` where yo
 They were not readable with your permissions. Run as administrator only if you truly need protected locations included.
 
 **Does it follow junctions/symlinks?**
-It recurses into subfolders as listed by PowerShell; be careful with junction loops in exotic trees.
+No. A junction or directory symlink is listed once, marked `<LINK>`, and
+never entered, so a junction loop cannot make the scan run forever or
+count the same tree twice. The contents behind the link are not scanned.
 
 ## License
 
