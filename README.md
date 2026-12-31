@@ -54,9 +54,9 @@ Windows 10/11 (PowerShell built in). No administrator rights needed unless the f
 
 - The scan is **read-only**; the only file written is the report, and a previous report of the same name is overwritten without asking.
 - Very large trees (a whole drive) produce very large reports and take a while; there is no depth limit.
-- Folders you cannot read are counted as **Unreadable Dirs** in the summary and console, and the final banner says **COMPLETED WITH WARNINGS** instead of claiming full success, so an incomplete report is never presented as complete. One unreadable item does not drop the rest of its folder. Exit codes: `0` complete, `2` report written but incomplete (including when the target folder itself cannot be read), `1` scan failed.
+- Scan errors (folders you cannot read and any other scan error) are counted as **Scan Errors** in the summary and console, and the final banner says **COMPLETED WITH WARNINGS** instead of claiming full success, so an incomplete report is never presented as complete. One unreadable item does not drop the rest of its folder. Exit codes: `0` complete, `2` report written but incomplete (including when the target folder itself cannot be read), `1` scan failed.
 - If the report path itself is a symlink/junction/hardlink, the scan refuses to overwrite its target and stops with an error — remove the link first.
-- If the PowerShell scan itself fails, the batch file reports the failure with its exit code instead of claiming success, and warns that the report may be missing or incomplete.
+- The report is written to a temporary file beside it and replaces the previous report only after it is complete, so a failed scan never truncates the previous report. If the PowerShell scan itself fails, the batch file reports the failure with its exit code instead of claiming success, and any previous report is left unchanged.
 - ⚠️ The report lists every file name — treat it as sensitive before sharing it.
 - Interrupting with Ctrl+C mid-scan can leave the console code page at 65001; run `chcp` with your usual code page to restore it.
 
